@@ -1,0 +1,7 @@
+The backbone of SM64BS is a library called libsm64, specifically [my fork of it](https://github.com/ckosmic/libsm64/tree/changes).  This library is in charge of exposing a lot of Super Mario 64's character logic for programs to interface with.  SM64BS uses [my fork of libsm64-unity](https://github.com/ckosmic/libsm64-unity/tree/changes) to easily call these functions.
+
+In your SM64BS plugin, you are able to call any function that you want from libsm64-unity.  The most important classes to look at are found [here](https://github.com/ckosmic/libsm64-unity/tree/changes/Runtime) where you can see what kinds of things are available for your plugin.
+
+An example could be creating a custom input provider if the included ones don't suit your plugin.  You can make a class that inherits `SM64InputProvider` and override the base class's functions.  Then you can add it to your Mario in-game.  You could also call the various functions in the `SM64Mario` class which is what's returned from the `SpawnMario` function.  An interesting one is `SetAction(SM64MarioAction action)` which takes an entry from the `SM64MarioAction` enum to make Mario, well, perform an action.  Just note that all actions from Super Mario 64 are able to be called, which means that some may crash the game if the conditions aren't right.  Just try it and see what I mean.
+
+Have fun and play around with the library; it's a very extensive thing to work with.  If you have any suggestions for my forks of either repos, leave a PR or issue in the respective repo.
